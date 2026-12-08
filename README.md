@@ -6,13 +6,12 @@ Excalidraw diagrams and design sketches.
 
 | Folder | Contents |
 |---|---|
-| `Boost/` | Wayward Boost pipelines |
-| `Main/` | Wayward Connect architecture and data model |
-| `Private collection - Andrew Yang/` | Working sketches: ETL, commission logic, Amazon affiliate, dev env |
+| `financial-model/` | Money in and out of Wayward: master model, flat-rate bonus, content acquisition campaigns, payment terms, returns |
+| `billing/` | Invoice line flow and D2C payout gating |
+| `data-model/` | Accounts, integrations, products, commissions, ACC setup, Connect ↔ Boost migration |
+| `pipelines/` | Fetchers flow and universal affiliate analytics |
 | `Sponsored Placements/` | Sponsored placement diagrams |
-| `billing/` | Invoicing, payouts, reconciliation |
-| `etl/` | Affiliate revenue ETL and Amazon affiliate system design |
-| `partnership ads/` | Partnership ads data models, Connect ↔ Boost migration, invoicing |
-| `scratch/` | Throwaway sketches |
+
+Markdown notes (`spend.md`, `side-by-side.md`, `no_ad_id_example.md`) stay at the root.
 
 Open any `.excalidraw` file at [excalidraw.com](https://excalidraw.com) via **File → Open**.
