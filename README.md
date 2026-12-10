@@ -6,7 +6,7 @@ Excalidraw diagrams and design sketches.
 
 | Folder | Contents |
 |---|---|
-| `financial-model/` | Money in and out of Wayward: master model, flat-rate bonus, content acquisition campaigns, payment terms, returns |
+| `financial-model/` | Money in and out of Wayward: [master model](financial-model/financial-model-v2.excalidraw), flat-rate bonus, content acquisition campaigns, payment terms, returns |
 | `billing/` | Invoice line flow and D2C payout gating |
 | `data-model/` | Accounts, integrations, products, commissions, ACC setup, Connect ↔ Boost migration |
 | `pipelines/` | Fetchers flow and universal affiliate analytics |
