@@ -1,0 +1,3 @@
+# Publisher rebase compatibility
+
+Prepare local patches for Chris without changing his branches. Rehearse #7462 and #7440 on origin/main 115a9d778 with #7452 observability files on top. Confirm new monitor and publisher billing reads use billing.boost_billing_deltas. Add test coverage for a settled reporting-only record alongside existing billable records. Use the shared view in SQLite. Check the service tests and monitor query fixtures, compare production populations read-only, and verify each patch applies against its intended branch after rebase. No deployments, branch rewrites, production writes or reporting switches.

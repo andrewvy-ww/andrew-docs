@@ -1,0 +1,39 @@
+{
+  "since": "2026-11-16",
+  "until": "2026-12-15",
+  "jobs": {
+    "old": [
+      {
+        "ms": 512,
+        "billed": 605028352,
+        "processed": 604538728,
+        "slot_ms": 1908,
+        "job": "job_zPJccMCY7m4NNGS6IVENd1GocTJD"
+      },
+      {
+        "ms": 498,
+        "billed": 605028352,
+        "processed": 604538728,
+        "slot_ms": 1377,
+        "job": "job_AySf97DP_PxrrK_UyEb8BRAk2QaC"
+      },
+      {
+        "ms": 389,
+        "billed": 605028352,
+        "processed": 604538728,
+        "slot_ms": 1703,
+        "job": "job_Jy4Bs4Vw_ZNdC47x6jE6mjTeHgy6"
+      }
+    ],
+    "new": []
+  },
+  "median": {
+    "old": {
+      "ms": 498,
+      "billed": 605028352,
+      "processed": 604538728,
+      "slot_ms": 1703
+    }
+  },
+  "review": []
+}

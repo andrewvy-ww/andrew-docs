@@ -1,0 +1,35 @@
+diff --git a/devops/fetchers-observability/queries/billing/commission-gaps.sql b/devops/fetchers-observability/queries/billing/commission-gaps.sql
+index 722f62cb9..1509e38c1 100644
+--- a/devops/fetchers-observability/queries/billing/commission-gaps.sql
++++ b/devops/fetchers-observability/queries/billing/commission-gaps.sql
+@@ -119,7 +119,7 @@ WITH
+         AND deactivated_at IS NULL
+       UNION ALL
+       SELECT DISTINCT advertiser_account_id, event_date, 'sale'
+-      FROM `{{project}}.billing.boost_priced_deltas_snapshot`
++      FROM `{{project}}.billing.boost_billing_deltas`
+       WHERE commission_rate_source = 'publisher_rev_share'
+         AND billing_status = 'billable'
+     ),
+diff --git a/devops/fetchers-observability/src/tests/billing-monitors.test.ts b/devops/fetchers-observability/src/tests/billing-monitors.test.ts
+index 701020acf..937010cd7 100644
+--- a/devops/fetchers-observability/src/tests/billing-monitors.test.ts
++++ b/devops/fetchers-observability/src/tests/billing-monitors.test.ts
+@@ -63,7 +63,7 @@ function database(gapRows: [string, string, number][] = []): Database {
+     CREATE TABLE integration(integration_id INTEGER, key TEXT, category TEXT);
+     CREATE TABLE brand_usage_rate(brand_usage_rate_id INTEGER, account_id INTEGER, integration_id INTEGER, creator_account_id INTEGER, usage_rate NUMERIC, effective_from TEXT);
+     CREATE TABLE brand_backup_commission(brand_backup_commission_id INTEGER, account_id INTEGER, commission_rate NUMERIC, effective_from TEXT, effective_to TEXT);
+-    CREATE TABLE boost_priced_deltas_snapshot(advertiser_account_id INTEGER, event_date TEXT, commission_rate_source TEXT, billing_status TEXT);
++    CREATE TABLE boost_billing_deltas(advertiser_account_id INTEGER, event_date TEXT, commission_rate_source TEXT, billing_status TEXT);
+     CREATE TABLE commission_rule_gaps(product TEXT, reason TEXT, sale_amount NUMERIC);
+     INSERT INTO integration VALUES (1, 'walmart_program', 'commission_program'), (2, 'attribution', 'commission_program'), (3, 'meta', 'ad_platform');
+     INSERT INTO account (account_id, brand_name) VALUES (10, 'Brand');
+@@ -349,7 +349,7 @@ test("publisher sale gaps count uncovered publisher days even after a rate start
+       (NULL, 'boost', 40, NULL, 80, '2026-10-25', NULL),
+       (99, 'boost', 40, 1, 70, '2026-10-24', NULL),
+       (NULL, 'connect', 41, NULL, 70, '2026-10-20', NULL);
+-    INSERT INTO boost_priced_deltas_snapshot VALUES
++    INSERT INTO boost_billing_deltas VALUES
+       (40, '2026-10-20', 'publisher_rev_share', 'billable'),
+       (40, '2026-10-24', 'publisher_rev_share', 'billable'),
+       (40, '2026-10-24', 'publisher_rev_share', 'billable'),

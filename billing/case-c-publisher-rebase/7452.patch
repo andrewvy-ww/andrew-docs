@@ -1,0 +1,48 @@
+diff --git a/devops/fetchers-observability/queries/billing/publisher-settlement.sql b/devops/fetchers-observability/queries/billing/publisher-settlement.sql
+index f4df19734..72374c2f7 100644
+--- a/devops/fetchers-observability/queries/billing/publisher-settlement.sql
++++ b/devops/fetchers-observability/queries/billing/publisher-settlement.sql
+@@ -12,7 +12,7 @@ WITH
+       record_key,
+       SUM(commission_delta) AS amount,
+       MIN(event_date) AS event_date
+-    FROM `{{project}}.billing.boost_priced_deltas_snapshot`
++    FROM `{{project}}.billing.boost_billing_deltas`
+     WHERE commission_rate_source = 'publisher_rev_share'
+       AND billing_status = 'billable'
+       AND record_key IS NOT NULL
+diff --git a/devops/fetchers-observability/src/billing-monitors.ts b/devops/fetchers-observability/src/billing-monitors.ts
+index 1ebbcbe3c..e040460b4 100644
+--- a/devops/fetchers-observability/src/billing-monitors.ts
++++ b/devops/fetchers-observability/src/billing-monitors.ts
+@@ -99,7 +99,7 @@ export function buildBillingMonitorSpecs(
+       check: "billing-publisher-settlement",
+       title: "billing · publisher partnership settlement",
+       description:
+-        "Publisher settlement check {{check.name}} is {{value}}. awaiting_over_150d: dollars of publisher charge (10% of network commission) on publisher partnership sales with no publisher payment or write-off 150 days after the sale, so neither the publisher bill nor the creator payout is released; group billing.boost_priced_deltas_snapshot (commission_rate_source publisher_rev_share) LEFT JOIN billing.record_settlement on record_key by integration_credential_id, check the sales in the network, or write them off in billing.record_settlement_writeoff. paid_to_wayward: dollars of publisher charge on sales the network paid to a house credential (settled_by network_paid), which are never billed and leave the creator unpaid; the ad sent the sale through the house fallback link, so check its launch. unmatched_clearing: approved, Wayward-tagged Impact clearings from the last 30 days whose action has no row in boost_performance.rev_impact_actions, so their payment settles nothing; check the Impact sales pull for that credential. See devops/fetchers-observability/queries/billing/publisher-settlement.sql.",
++        "Publisher settlement check {{check.name}} is {{value}}. awaiting_over_150d: dollars of publisher charge (10% of network commission) on publisher partnership sales with no publisher payment or write-off 150 days after the sale, so neither the publisher bill nor the creator payout is released; group billing.boost_billing_deltas (commission_rate_source publisher_rev_share) LEFT JOIN billing.record_settlement on record_key by integration_credential_id, check the sales in the network, or write them off in billing.record_settlement_writeoff. paid_to_wayward: dollars of publisher charge on sales the network paid to a house credential (settled_by network_paid), which are never billed and leave the creator unpaid; the ad sent the sale through the house fallback link, so check its launch. unmatched_clearing: approved, Wayward-tagged Impact clearings from the last 30 days whose action has no row in boost_performance.rev_impact_actions, so their payment settles nothing; check the Impact sales pull for that credential. See devops/fetchers-observability/queries/billing/publisher-settlement.sql.",
+       filter: bigqueryTableFilter(ctx, "billing", "record_settlement_run"),
+       threshold: 0,
+       customSql: billingSql("publisher-settlement.sql", ctx.bigqueryProject),
+diff --git a/devops/fetchers-observability/src/tests/billing-monitors.test.ts b/devops/fetchers-observability/src/tests/billing-monitors.test.ts
+index 701020acf..937010cd7 100644
+--- a/devops/fetchers-observability/src/tests/billing-monitors.test.ts
++++ b/devops/fetchers-observability/src/tests/billing-monitors.test.ts
+@@ -612,7 +612,7 @@ function publisherSettlement(
+ ) {
+   const db = new DatabaseSync(":memory:");
+   db.exec(`
+-    CREATE TABLE boost_priced_deltas_snapshot(record_key TEXT, commission_delta NUMERIC, event_date TEXT, commission_rate_source TEXT, billing_status TEXT);
++    CREATE TABLE boost_billing_deltas(record_key TEXT, commission_delta NUMERIC, event_date TEXT, commission_rate_source TEXT, billing_status TEXT);
+     CREATE TABLE record_settlement(record_key TEXT, settled_by TEXT);
+     CREATE TABLE impact_actions_clearing(account_id TEXT, action_id TEXT, status TEXT, clearing_date TEXT, sub_id1 TEXT, sub_id2 TEXT, sub_id3 TEXT);
+     CREATE TABLE rev_impact_actions(integration_credential_id INTEGER, source_record_id TEXT);
+@@ -625,7 +625,7 @@ function publisherSettlement(
+     status = "billable",
+   ] of priced) {
+     db.prepare(
+-      "INSERT INTO boost_priced_deltas_snapshot VALUES (?, ?, ?, ?, ?)",
++      "INSERT INTO boost_billing_deltas VALUES (?, ?, ?, ?, ?)",
+     ).run(key, amount, day, source, status);
+   }
+   for (const [key, by] of settled) {

@@ -1,0 +1,27 @@
+Cohort selected
+advertiser_ad_gmv_current [['2342087', '2342087', '0']] job_4BBYphkWY8i7Xa6x661ZFL60eHoh
+advertiser_product_gmv_current [['2342089', '2342089', '0']] job_NJQXG7ppvyV9-Ltv8dk5II8j9vdk
+publisher_revenue_current [['2369891', '2369891', '0']] job_dDfOD66RZJSdxbCC9HiGSDIcFcAm
+publisher_revenue_reversal_dated [['994060', '994060', '0']] job__ukT2_wuaKfpVPQ3twG0C3ODyv2m
+publisher_ad_revenue_current [['2301019', '2301019', '0']] job_gyDZN2yjj00oGgJa1o9weH7OliKZ
+publisher_ad_revenue_reversal_dated [['1750215', '1750215', '0']] job_XlXtrg-iqgTtPhf1-4wxi70HDOzv
+Cohort selected
+creator_partnership_current [['36920', '36920', '0']] job_fgam6RmVJ_x26STK4fY9LvxtqjIi
+Cohort selected
+adset [['273', '273', '0']] job_3T8w4WNzxNmADvATylJTUR8AIfQf
+arrival [['8', '8', '0']] job_rdPKmMJtdpgB4xRHBC2u0AqBuZhj
+creator_indirect_0 [['227', '227', '0']] job__RjP7xi0y8JRXRV27tKwTbNoo0b6
+creator_indirect_1 [['0', '0', '0']] job_HHRR3K_H5_r_pVj274U6ROXqmtzd
+creator_indirect_2 [['10', '10', '0']] job_70rjr-iDFhPdB6-toryqD2sgDphd
+Query successfully validated. Assuming the tables are not modified, running this query will process 10485760 bytes of data.
++-------------------------------------+----------+----------+
+|             table_name              | uses_new | uses_old |
++-------------------------------------+----------+----------+
+| advertiser_ad_gmv_current           |     true |    false |
+| advertiser_product_gmv_current      |     true |    false |
+| creator_partnership_current         |     true |    false |
+| publisher_ad_revenue_current        |     true |    false |
+| publisher_ad_revenue_reversal_dated |     true |    false |
+| publisher_revenue_current           |     true |    false |
+| publisher_revenue_reversal_dated    |     true |    false |
++-------------------------------------+----------+----------+

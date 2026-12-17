@@ -1,0 +1,67 @@
+{
+  "since": "2026-11-17",
+  "until": "2026-12-16",
+  "jobs": {
+    "old": [
+      {
+        "ms": 488,
+        "billed": 587202560,
+        "processed": 586228190,
+        "slot_ms": 1571,
+        "job": "job_WWX89ndXH7dc3aQWztdkkuPbXBD7"
+      },
+      {
+        "ms": 962,
+        "billed": 587202560,
+        "processed": 586228190,
+        "slot_ms": 2134,
+        "job": "job_I_4kAo_MJTqBcrMoKChJQP9_wU0S"
+      },
+      {
+        "ms": 681,
+        "billed": 587202560,
+        "processed": 586228190,
+        "slot_ms": 2039,
+        "job": "job_EWexkAu7h56QbuTiodmkeECKUoa1"
+      }
+    ],
+    "new": [
+      {
+        "ms": 743,
+        "billed": 585105408,
+        "processed": 584702908,
+        "slot_ms": 1912,
+        "job": "job_hDUNZYqhpAfhL-y1R21fwW4i-9dj"
+      },
+      {
+        "ms": 612,
+        "billed": 585105408,
+        "processed": 584702908,
+        "slot_ms": 2622,
+        "job": "job_n7MyolUmgdukU8-BZp1gCqCEZRff"
+      },
+      {
+        "ms": 681,
+        "billed": 585105408,
+        "processed": 584702908,
+        "slot_ms": 2497,
+        "job": "job_YdtK2T4ejI7fvvGgYxv7DJYWH39G"
+      }
+    ]
+  },
+  "median": {
+    "old": {
+      "ms": 681,
+      "billed": 587202560,
+      "processed": 586228190,
+      "slot_ms": 2039
+    },
+    "new": {
+      "ms": 681,
+      "billed": 585105408,
+      "processed": 584702908,
+      "slot_ms": 2497
+    }
+  },
+  "review": []
+}

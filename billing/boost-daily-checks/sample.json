@@ -1,0 +1,21 @@
+{
+  "cohort": {
+    "brand": [
+      110,
+      146,
+      37235
+    ],
+    "creator": [
+      1,
+      37180,
+      37668
+    ]
+  },
+  "selection": {
+    "ms": 573,
+    "billed": 175112192,
+    "processed": 174992476,
+    "slot_ms": 882,
+    "job": "job_IcmwpuzU-zMbW9ii2PEJ5DzElkzc"
+  }
+}
